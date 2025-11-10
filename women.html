@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purina Kit & Kaboodle - عرض خاص</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); direction: rtl; color: #333; line-height: 1.7; }
+    .hero { background: linear-gradient(135deg, #d4418e 0%, #ff6f91 100%); color: white; padding: 40px 20px; text-align: center; }
+    .hero img { max-width: 350px; margin: 0 auto 20px; display: block; animation: float 3s ease-in-out infinite; background: white; padding: 20px; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .hero h1 { font-size: 2.5em; font-weight: 900; margin-bottom: 15px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+    .hero .subtitle { font-size: 1.3em; margin-bottom: 20px; opacity: 0.95; }
+    .badge { background: #fff; color: #d4418e; padding: 12px 30px; border-radius: 50px; font-weight: 700; font-size: 1.2em; display: inline-block; margin: 10px; box-shadow: 0 4px 15px rgba(255, 255, 255, 0.4); }
+    .container { max-width: 1100px; margin: 0 auto; background: white; box-shadow: 0 0 40px rgba(0,0,0,0.15); }
+    .section { padding: 50px 30px; }
+    .section-title { font-size: 2em; font-weight: 700; color: #d4418e; text-align: center; margin-bottom: 30px; position: relative; }
+    .section-title::after { content: ''; width: 80px; height: 4px; background: #ff6f91; display: block; margin: 10px auto 0; border-radius: 2px; }
+    .problems { background: #fff5f7; }
+    .problem-card { background: white; padding: 25px; margin: 20px 0; border-right: 5px solid #ff6f91; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+    .problem-card h3 { color: #d4418e; font-size: 1.4em; margin-bottom: 10px; }
+    .solution { background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%); }
+    .benefits-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
+    .benefit-card { background: white; color: #333; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s; border-top: 4px solid #ff6f91; }
+    .benefit-card:hover { transform: translateY(-5px); }
+    .benefit-icon { font-size: 3em; margin-bottom: 15px; }
+    .benefit-card h3 { color: #d4418e; font-size: 1.3em; margin-bottom: 10px; }
+    .pricing { background: #fffbf5; text-align: center; }
+    .price-box { background: white; padding: 40px; border-radius: 20px; max-width: 500px; margin: 30px auto; box-shadow: 0 10px 30px rgba(212, 65, 142, 0.15); border: 3px solid #ff6f91; }
+    .old-price { font-size: 1.5em; color: #999; text-decoration: line-through; }
+    .new-price { font-size: 3em; color: #d4418e; font-weight: 900; margin: 10px 0; }
+    .discount-badge { background: #ff6f91; color: white; padding: 8px 20px; border-radius: 25px; font-weight: 700; display: inline-block; margin-top: 10px; }
+    .offer-details { background: #fff3e5; padding: 20px; border-radius: 12px; margin: 20px 0; border-right: 4px solid #ff9800; }
+    .form-section { background: #f9f9f9; }
+    .order-form { max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); }
+    .form-group { margin-bottom: 25px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: #d4418e; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 12px 15px; border: 2px solid #ffd1dc; border-radius: 10px; font-size: 1em; font-family: 'Cairo', sans-serif; transition: border 0.3s; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: #ff6f91; }
+    .quantity-selector { display: flex; align-items: center; gap: 15px; justify-content: center; }
+    .quantity-btn { background: #ff6f91; color: white; border: none; width: 45px; height: 45px; border-radius: 50%; font-size: 1.5em; cursor: pointer; transition: background 0.3s; }
+    .quantity-btn:hover { background: #d4418e; }
+    .quantity-display { font-size: 2em; font-weight: 700; color: #d4418e; min-width: 60px; text-align: center; }
+    .order-summary { background: #fff5f7; padding: 20px; border-radius: 12px; margin: 20px 0; }
+    .summary-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #ffd1dc; }
+    .summary-row:last-child { border-bottom: none; font-weight: 700; font-size: 1.3em; color: #d4418e; }
+    .submit-btn { background: linear-gradient(135deg, #ff6f91 0%, #d4418e 100%); color: white; border: none; padding: 18px 40px; font-size: 1.4em; font-weight: 700; border-radius: 50px; cursor: pointer; width: 100%; box-shadow: 0 5px 20px rgba(212, 65, 142, 0.4); transition: transform 0.3s; }
+    .submit-btn:hover { transform: scale(1.05); }
+    .testimonial { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 3px 15px rgba(0,0,0,0.1); margin: 20px 0; border-right: 5px solid #ff6f91; }
+    .testimonial-text { font-style: italic; font-size: 1.1em; margin-bottom: 15px; line-height: 1.8; }
+    .testimonial-author { font-weight: 700; color: #d4418e; }
+    .guarantee { background: #e3f2fd; padding: 30px; border-radius: 15px; text-align: center; margin: 30px 0; }
+    .guarantee-icon { font-size: 3em; margin-bottom: 15px; }
+    .footer { background: #d4418e; color: white; padding: 30px; text-align: center; }
+    @media (max-width: 768px) { .hero h1 { font-size: 1.8em; } .hero .subtitle { font-size: 1.1em; } .hero img { max-width: 280px; } .section { padding: 30px 15px; } .benefits-grid { grid-template-columns: 1fr; } .order-form { padding: 25px 20px; } }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <img src="https://i.imgur.com/TsdTCpS.jpg" alt="Kit & Kaboodle" crossorigin="anonymous">
+    <h1>🌸 وفّري 300 دج واجعلي قطتك سعيدة!</h1>
+    <p class="subtitle">Purina Kit & Kaboodle الأصلي - 4 نكهات لذيذة</p>
+    <div class="badge">💕 عرض خاص - خصم 23%</div>
+  </div>
+
+  <div class="container">
+    <div class="section problems">
+      <h2 class="section-title">التحديات التي تواجه كل أم تحب قطتها</h2>
+      <div class="problem-card">
+        <h3>🌧️ القلق على صحة قطتك</h3>
+        <p>قطتك جزء عزيز من العائلة، وتستحق الأفضل. لكن الأطعمة الفاخرة باهظة الثمن، وتجدين نفسك في حيرة بين الجودة والسعر.</p>
+      </div>
+      <div class="problem-card">
+        <h3>🍽️ قطتي انتقائية في الطعام</h3>
+        <p>تشترين نوعاً جديداً بأمل كبير، لكن قطتك ترفضه بعد تجربة واحدة. تشعرين بالإحباط والقلق على تغذيتها.</p>
+      </div>
+      <div class="problem-card">
+        <h3>⏳ كثرة المسؤوليات</h3>
+        <p>بين العائلة والمنزل والعمل، ليس لديك الوقت الكافي للبحث المستمر عن طعام يناسب قطتك.</p>
+      </div>
+    </div>
+
+    <div class="section solution">
+      <h2 class="section-title">✨ الحل الذي يجمع بين الحب والعناية</h2>
+      <p style="text-align: center; font-size: 1.2em; margin-bottom: 30px;">Kit & Kaboodle - الاختيار الذكي للأمهات</p>
+      <div class="benefits-grid">
+        <div class="benefit-card"><div class="benefit-icon">💸</div><h3>وفّري 300 دج</h3><p>السعر الأصلي 1300 دج - الآن 1000 دج فقط!</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🌈</div><h3>سعادة في كل وجبة</h3><p>4 نكهات مختلفة تجلب الفرح</p></div>
+        <div class="benefit-card"><div class="benefit-icon">👨‍👩‍👧</div><h3>مناسب للعائلة</h3><p>كيس واحد يناسب الجميع</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🌿</div><h3>صحة وأمان</h3><p>غني بالفيتامينات والمعادن</p></div>
+        <div class="benefit-card"><div class="benefit-icon">💗</div><h3>اطمئنان القلب</h3><p>من Purina الموثوقة</p></div>
+        <div class="benefit-card"><div class="benefit-icon">🏠</div><h3>منزل هادئ</h3><p>قطتك راضية وأنت مرتاحة</p></div>
+      </div>
+    </div>
+
+    <div class="section pricing">
+      <h2 class="section-title">🎁 عرض خاص - لفترة محدودة</h2>
+      <div class="price-box">
+        <div class="old-price">السعر الأصلي: 1300 دج</div>
+        <div class="new-price">1000 دج</div>
+        <div class="discount-badge">وفّري 300 دج (23%)</div>
+        <p style="font-size: 1.1em; margin: 15px 0;">للكيس الواحد (16 رطل)</p>
+        <div class="offer-details">
+          <h3 style="color: #ff6f91; font-size: 1.4em; margin-bottom: 15px;">💝 عرض التوفير</h3>
+          <p style="font-size: 1.2em; font-weight: 600;">اشتري 3 أكياس واحصلي على خصم 20%</p>
+          <p style="font-size: 1.5em; color: #d4418e; font-weight: 700; margin-top: 10px;">= 2400 دج فقط بدلاً من 3900 دج</p>
+          <div class="discount-badge">وفّري 1500 دج!</div>
+          <p style="margin-top: 10px; font-size: 0.95em; color: #666;">(900 دج خصم فوري + 600 دج خصم إضافي)</p>
+        </div>
+        <div style="background: #f3e5f5; padding: 15px; border-radius: 12px; margin-top: 20px;">
+          <p style="font-weight: 600; color: #7b1fa2;">🚚 التوصيل:</p>
+          <p>• <strong>مجاني</strong> عند شراء 5 أكياس فأكثر 🎉</p>
+          <p>• <strong>500 دج</strong> للطلبات الأقل</p>
+          <p>• متوفر في جميع الولايات</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2 class="section-title">💬 آراء العميلات</h2>
+      <div class="testimonial">
+        <p class="testimonial-text">"J'étais vraiment inquiète pour ma chatte car elle refusait la plupart des nourritures. Avec Kit & Kaboodle, elle mange avec plaisir! Le prix est abordable et la qualité excellente."</p>
+        <p class="testimonial-author">— Sara B., Constantine</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">"قررت تجربة هذا المنتج بعد قراءة التقييمات الإيجابية، والحمد لله لم أندم أبداً. قطتي أصبحت أكثر حيوية وسعادة. التوفير واضح والتوصيل سريع."</p>
+        <p class="testimonial-author">— نسرين م., الجزائر</p>
+      </div>
+      <div class="testimonial">
+        <p class="testimonial-text">"Produit de qualité supérieure! Les 4 saveurs gardent mon chat toujours intéressé. Le rapport qualité-prix est imbattable. Service client très réactif!"</p>
+        <p class="testimonial-author">— Amina K., Oran</p>
+      </div>
+    </div>
+
+    <div class="section form-section">
+      <h2 class="section-title">📝 أكملي طلبك الآن</h2>
+      <form class="order-form" id="orderForm">
+        <div class="form-group"><label>الاسم الكامل *</label><input type="text" name="name" required placeholder="أدخلي اسمك"></div>
+        <div class="form-group"><label>رقم الهاتف *</label><input type="tel" name="phone" required placeholder="0555 123 456"></div>
+        <div class="form-group">
+          <label>الولاية *</label>
+          <select name="wilaya" required>
+            <option value="">اختاري الولاية</option>
+            <option value="أدرار">أدرار</option><option value="الشلف">الشلف</option><option value="الأغواط">الأغواط</option><option value="أم البواقي">أم البواقي</option><option value="باتنة">باتنة</option><option value="بجاية">بجاية</option><option value="بسكرة">بسكرة</option><option value="بشار">بشار</option><option value="البليدة">البليدة</option><option value="البويرة">البويرة</option><option value="تمنراست">تمنراست</option><option value="تبسة">تبسة</option><option value="تلمسان">تلمسان</option><option value="تيارت">تيارت</option><option value="تيزي وزو">تيزي وزو</option><option value="الجزائر">الجزائر</option><option value="الجلفة">الجلفة</option><option value="جيجل">جيجل</option><option value="سطيف">سطيف</option><option value="سعيدة">سعيدة</option><option value="سكيكدة">سكيكدة</option><option value="سيدي بلعباس">سيدي بلعباس</option><option value="عنابة">عنابة</option><option value="قالمة">قالمة</option><option value="قسنطينة">قسنطينة</option><option value="المدية">المدية</option><option value="مستغانم">مستغانم</option><option value="المسيلة">المسيلة</option><option value="معسكر">معسكر</option><option value="ورقلة">ورقلة</option><option value="وهران">وهران</option><option value="البيض">البيض</option><option value="إليزي">إليزي</option><option value="برج بوعريريج">برج بوعريريج</option><option value="بومرداس">بومرداس</option><option value="الطارف">الطارف</option><option value="تندوف">تندوف</option><option value="تيسمسيلت">تيسمسيلت</option><option value="الوادي">الوادي</option><option value="خنشلة">خنشلة</option><option value="سوق أهراس">سوق أهراس</option><option value="تيبازة">تيبازة</option><option value="ميلة">ميلة</option><option value="عين الدفلى">عين الدفلى</option><option value="النعامة">النعامة</option><option value="عين تموشنت">عين تموشنت</option><option value="غرداية">غرداية</option><option value="غليزان">غليزان</option>
+          </select>
+        </div>
+        <div class="form-group"><label>العنوان *</label><textarea name="address" rows="3" required placeholder="أدخلي عنوانك"></textarea></div>
+        <div class="form-group">
+          <label>عدد الأكياس *</label>
+          <div class="quantity-selector">
+            <button type="button" class="quantity-btn" onclick="decreaseQuantity()">-</button>
+            <span class="quantity-display" id="quantity">1</span>
+            <button type="button" class="quantity-btn" onclick="increaseQuantity()">+</button>
+          </div>
+        </div>
+        <div class="order-summary">
+          <div class="summary-row"><span>السعر:</span><span id="basePrice">1000 دج</span></div>
+          <div class="summary-row"><span>الخصم:</span><span id="discount" style="color: #4caf50;">0 دج</span></div>
+          <div class="summary-row"><span>التوصيل:</span><span id="shipping">500 دج</span></div>
+          <div class="summary-row"><span>المجموع:</span><span id="total">1500 دج</span></div>
+        </div>
+        <button type="submit" class="submit-btn">💕 أكّدي الطلب الآن</button>
+      </form>
+      <div class="guarantee">
+        <div class="guarantee-icon">✅</div>
+        <h3 style="font-size: 1.5em; margin-bottom: 10px; color: #1976d2;">ضمان 100%</h3>
+        <p>إذا لم تكوني راضية نسترجع أموالك في 7 أيام</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p style="font-size: 1.2em; margin-bottom: 10px;">📞 للاستفسار: 0555 123 456</p>
+    <p>Purina Kit & Kaboodle Algeria © 2025</p>
+  </div>
+
+  <script>
+    let quantity = 1;
+    const pricePerItem = 1000, shippingCost = 500, freeShippingThreshold = 5, discountThreshold = 3, discountRate = 0.20;
+    function updatePrices() {
+      let basePrice = quantity * pricePerItem, discount = 0, shipping = quantity >= freeShippingThreshold ? 0 : shippingCost;
+      if (quantity >= discountThreshold) discount = basePrice * discountRate;
+      let total = basePrice - discount + shipping;
+      document.getElementById('quantity').textContent = quantity;
+      document.getElementById('basePrice').textContent = basePrice.toLocaleString() + ' دج';
+      document.getElementById('discount').textContent = discount > 0 ? '-' + discount.toLocaleString() + ' دج' : '0 دج';
+      document.getElementById('shipping').textContent = shipping === 0 ? 'مجاني 🎉' : shipping.toLocaleString() + ' دج';
+      document.getElementById('total').textContent = total.toLocaleString() + ' دج';
+    }
+    function increaseQuantity() { if (quantity < 20) { quantity++; updatePrices(); } }
+    function decreaseQuantity() { if (quantity > 1) { quantity--; updatePrices(); } }
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const formData = new FormData(this);
+      const message = `طلب جديد\n\nالاسم: ${formData.get('name')}\nالهاتف: ${formData.get('phone')}\nالولاية: ${formData.get('wilaya')}\nالعنوان: ${formData.get('address')}\nالكمية: ${quantity}\nالمجموع: ${document.getElementById('total').textContent}`;
+      alert('تم استلام طلبك! سنتصل بك قريباً.\n\n' + message);
+    });
+    updatePrices();
+  </script>
+</body>
+</html>
